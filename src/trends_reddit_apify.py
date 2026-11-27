@@ -26,15 +26,15 @@ SUBREDDITS = [
     "nursing",         # Healthcare workers (highly identity-driven)
     "teachers",        # Education humor, school life
     "houseplants",     # Plant parents
-    "boardgames",      # D&D, tabletop nerds
+    #"boardgames",      # D&D, tabletop nerds
     "crochet",         # Crafters, yarn, cozy hobbies
     "TrueCrime",       # True crime junkies (massive POD niche)
     "gymmemes",        # Fitness, gym bros
-    "woodworking",     # Makers, craftsmen
-    "Overwatch"        # Gamers (or pick another specific game)
+    "woodworking"     # Makers, craftsmen
+    #"Overwatch"        # Gamers (or pick another specific game)
 ]
 
-POSTS_PER_SUBREDDIT = 15  # Lowered to force diversity and prevent one sub from dominating
+POSTS_PER_SUBREDDIT = 8  # Keep Apify spend under the free-tier ceiling; top 8 "hot" posts per sub is plenty to gauge a tribe
 
 
 # -----------------------------------
