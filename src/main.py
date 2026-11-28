@@ -1198,6 +1198,13 @@ def run():
         score = t.get("score") or 0
         print(f"   [gate0] score={score} :: {t.get('title', '')[:70]}")
 
+    # Per-sub tally so anchor ranking is data-driven, not eyeballed
+    from collections import Counter as _Counter
+    _gate0_by_sub = _Counter(
+        (t.get("subreddit") or "?").lower() for t in gate_passed_trends
+    )
+    print(f"   [gate0-by-sub] {dict(_gate0_by_sub)}")
+
     log["gate0_removed"] = (
         log["after_history"] - len(gate_passed_trends)
     )
@@ -1229,6 +1236,11 @@ def run():
     for t in gate_passed_trends:
         score = t.get("score") or 0
         print(f"   [thin]  score={score} :: {t.get('title', '')[:70]}")
+
+    _thin_by_sub = _Counter(
+        (t.get("subreddit") or "?").lower() for t in gate_passed_trends
+    )
+    print(f"   [thin-by-sub] {dict(_thin_by_sub)}")
 
     # ----------------------------
     # 🤖 AI Expansion (ONLY IF LOW VOLUME)
@@ -1354,6 +1366,12 @@ def run():
         score = t.get("score") or 0
         cs = t.get("tier2_sniff", {}).get("commercial_score", "?")
         print(f"   [sniff] score={score} cs={cs} :: {t.get('title', '')[:70]}")
+
+    _sniff_by_sub = _Counter(
+        (t.get("subreddit") or "?").lower() for t in trends
+    )
+    print(f"   [sniff-by-sub] {dict(_sniff_by_sub)}")
+
     # --------------------------------
     # NORMALIZE NUMERIC SCORES (FIXED SCALE)
     # --------------------------------
@@ -1423,6 +1441,11 @@ def run():
         score = t.get("score") or 0
         cs = t.get("commercial_score", "?")
         print(f"   [comm]  score={score} cs={cs} :: {t.get('title', '')[:70]}")
+
+    _comm_by_sub = _Counter(
+        (t.get("subreddit") or "?").lower() for t in trends
+    )
+    print(f"   [comm-by-sub] {dict(_comm_by_sub)}")
 
     if not trends:
         print("⚠️ No strong trends found after sniff filtering.")
