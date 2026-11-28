@@ -571,7 +571,24 @@ FIELD INSTRUCTIONS
    - Products that would flop or feel forced.
 
 7. **design_direction**
-   - Concrete layout, typography, illustration style, composition.
+   - ONE sentence, max 30 words. This must be actionable by a designer
+     with no further questions.
+   - MUST name: (a) the exact text or phrase to render, (b) the typography
+     (weight + style, e.g. "bold distressed sans-serif", "hand-lettered script"),
+     (c) the color palette (2-3 named colors max), and (d) the layout
+     (centered, stacked, arched, etc.).
+   - If there is an icon or illustration, describe it in 3-5 words max
+     (e.g. "small line-art coffee cup", "simple turkey outline").
+   - DO NOT write vague vibe words. These are BANNED:
+     "playful elements", "bold typography", "bright colors", "eye-catching",
+     "modern", "clean", "attract attention", "humorous representation",
+     "creative layout", "engaging design", "stands out".
+   - Good example: "Text 'HAT HAIR DON'T CARE' in bold distressed sans-serif,
+     centered, navy on cream, with a small line-art hat icon below the text.
+     Two-color screen print."
+   - Bad example (too vague, banned phrases): "Bold typography with playful
+     elements, featuring a humorous representation of hats, using bright
+     colors to attract attention."
 
 8. **niche_variations**
    - 3 monetizable segmented versions.
@@ -1802,8 +1819,9 @@ def run():
     print("📬 Sending Tier 1 email (with NO attachment)…")
     tier1_email_body = generate_tier1_email(
         date_str=today,
-        trends=top5[:3],               # keep it consistent with Tier 2
-        watchlist=watchlist[:2],       # optional watchlist teasers
+        trends=top5[:1],               # free tier: one fully-enriched trend
+        watchlist=watchlist[:2],       # unused by Tier 1 template, kept for signature
+        watchlist_total=len(watchlist),
         total_raw_trends=num_raw_trends,
         total_trends_qualified=num_trends_qualified
     )

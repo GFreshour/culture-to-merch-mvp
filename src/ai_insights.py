@@ -38,9 +38,16 @@ The messaging should gently remind readers that the tool helps them discover
 ideas faster, but they still bring the creativity.
 
 1. INTRO
-- 1 to 2 sentences
-- energetic, smart, friendly
-- makes reader excited to browse today's ideas
+- EXACTLY one sentence. Maximum 15 words.
+- Do NOT name any specific trend, headline, or example from the list above.
+- Do NOT use hype phrases like "get ready", "dive in", "spark your imagination",
+  "creative minds", "creative legends", or "gems".
+- State plainly that today's brief has fresh culture-to-merch ideas and invite
+  the reader to scroll. That's it.
+- Good example: "A fresh batch of culture-to-merch ideas landed today — here's what stood out."
+- Good example: "Today's brief has one trend worth your attention, plus a few to watch."
+- Bad example (too long, names trends, hypey): "Hey there, creative legends! 🎨 Ready to
+  dive into the latest culture-based merch ideas? We've got gems like Larry's Hat Auditions..."
 
 2. OUTRO
 - 1 to 2 sentences
@@ -114,10 +121,9 @@ Tier 2 email should be:
 - Friendly, playful, slightly witty
 - Casual, human, not corporate
 - Light emoji usage (max 1)
-- Give 1–2 sentences intro
-- Give 1–2 sentences outro
-- Outro should include a reminder to check trademarks
-- Outro should include a light, subtle conclusion to the email
+- INTRO: EXACTLY one sentence, maximum 18 words. Do NOT name specific trends.
+  Do NOT use hype phrases like "get ready", "dive in", "spark your imagination".
+- OUTRO: 1–2 sentences. Must include a light trademark reminder and a warm signoff.
 - Do NOT mention Tier 3 or upsell
 
 Return valid JSON only:
@@ -175,7 +181,7 @@ def tier1_opportunity_line(trend: dict) -> str:
     # ---------- SAFE DEFAULT ----------
     return "🔹 Interesting concept with merch potential"
 
-def generate_tier1_email(date_str, trends, max_trends=4, watchlist=None, total_raw_trends=None, total_trends_qualified=None):
+def generate_tier1_email(date_str, trends, max_trends=1, watchlist=None, watchlist_total=None, total_raw_trends=None, total_trends_qualified=None):
     """
     Generates the Tier 1 Merch Scout email.
     - Uses friendly intro/outro from AI
@@ -249,7 +255,30 @@ def generate_tier1_email(date_str, trends, max_trends=4, watchlist=None, total_r
         """)
 
     # ---- PRO CTA BLOCK ----
-    remaining = max(0, (total_trends_qualified or len(trends)) - max_trends)
+    # Count what the paid tier actually shows beyond what free shows.
+    # Trends and watchlist are listed separately because they are
+    # different things: trends are fully enriched (insight, design,
+    # products); watchlist items are titles only. Lumping them into
+    # one number overstates the gap and invites refund requests.
+    shown_in_free = min(max_trends, len(normalized_trends))
+    paid_top5_size = 5  # matches main.py's base_top5_limit
+    remaining_trends = max(0, paid_top5_size - shown_in_free)
+
+    # Watchlist count comes from the full watchlist, not the teaser
+    # slices used elsewhere. If main.py didn't pass it, fall back to
+    # len(watchlist) so the CTA never renders "0 watchlist items".
+    watchlist_count = watchlist_total or (len(watchlist) if watchlist else 0)
+
+    # Build only the lines that are actually non-zero, so a thin day
+    # doesn't render "+0 additional trends" (which looks broken).
+    cta_lines = []
+    if remaining_trends > 0:
+        cta_lines.append(f"+ {remaining_trends} additional fully-enriched trends")
+    if watchlist_count > 0:
+        cta_lines.append(f"+ {watchlist_count}-item watchlist of emerging signals")
+    cta_lines.append("+ Buyer psychology and niche variations for every trend")
+    cta_lines.append("+ The full daily PDF playbook")
+    cta_html = "<br>\n    ".join(cta_lines)
 
     html_parts.append(f"""
     <table width="100%" cellpadding="0" cellspacing="0"
@@ -258,15 +287,11 @@ def generate_tier1_email(date_str, trends, max_trends=4, watchlist=None, total_r
     <td style="padding:20px; font-family:Arial,sans-serif;">
 
     <p style="margin:0 0 10px 0; font-size:18px; font-weight:bold;">
-    👀 What Pro Members See Today
+    👀 What Builder Members See Today
     </p>
 
     <p style="margin:0 0 10px 0; font-size:14px; line-height:1.5;">
-    + {remaining} additional filtered merch opportunities<br>
-    + Buyer psychology insights<br>
-    + Niche variations<br>
-    + Trend signals & timing data<br>
-    + Daily PDF playbook
+    {cta_html}
     </p>
 
     <p style="margin:0; font-size:14px;">
