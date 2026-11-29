@@ -45,6 +45,24 @@ client = OpenAI()
 
 import json
 
+def format_pdf_badge(value):
+    """Formats a signal value into a colored HTML badge for the PDF."""
+    if not value:
+        return "<span class='pdf-badge pdf-badge-neutral'>—</span>"
+    
+    v = str(value).strip().lower()
+    
+    if "high" in v or "strong" in v:
+        cls = "pdf-badge-high"
+    elif "medium" in v or "moderate" in v:
+        cls = "pdf-badge-medium"
+    elif "low" in v or "weak" in v:
+        cls = "pdf-badge-low"
+    else:
+        cls = "pdf-badge-neutral"
+        
+    return f"<span class='pdf-badge {cls}'>{value}</span>"
+
 #-----------------------
 #-----Testing Stuff-----
 #-----------------------
@@ -880,7 +898,7 @@ def enrich_top5_with_ai(trend):
     return parsed
 
 # ---------------- Email Client Setup ----------------
-def send_email(subject, html_body, attachment_path=None, to_emails=None):
+def send_email(subject, html_body, attachment_path=None, to_emails=None, sender_name="Merch Scout"):
 
     api_key = os.getenv("BREVO_API_KEY")
     if not api_key:
@@ -912,7 +930,7 @@ def send_email(subject, html_body, attachment_path=None, to_emails=None):
     email = sib_api_v3_sdk.SendSmtpEmail(
         to=[{"email": FROM_EMAIL}],
         bcc=[{"email": e} for e in recipients],
-        sender={"email": FROM_EMAIL, "name": "Daily Merch Bot"},
+        sender={"email": FROM_EMAIL, "name": sender_name},
         subject=subject,
         html_content=html_body,
         attachment=attachments if attachments else None
@@ -965,8 +983,9 @@ def send_tier1_email(to_email=None, date_str=None, email_body=None):
 
     send_email(
         to_emails=recipients,
-        subject=f"☕ Culture → Merch Ideas — {date_str}",
-        html_body=email_body
+        subject=f"☕ Merch Scout — {date_str}",
+        html_body=email_body,
+        sender_name="Merch Scout"
     )
 
 # For sending Tier 2 Emails
@@ -976,9 +995,10 @@ def send_tier2_email(to_email=None, date_str=None, email_body=None, pdf_path=Non
 
     send_email(
         to_emails=recipients,
-        subject=f"☕ Builder Edition — Merch Ideas — {date_str}",
+        subject=f"☕ Merch Scout Builder — {date_str}",
         html_body=email_body,
-        attachment_path=pdf_path
+        attachment_path=pdf_path,
+        sender_name="Merch Scout Builder"
     )
 
 def build_log_email(log, runtime):
@@ -1945,6 +1965,13 @@ def run():
         ".signals-table { width: 100%; margin: 18px 0 24px 0; border-collapse: collapse; text-align: center; table-layout: fixed; }",
         ".signals-table th { font-size: 11px; letter-spacing: 0.8px; text-transform: uppercase; color: #666; padding-bottom: 6px; word-wrap: break-word;}",
         ".signals-table td { padding-top: 6px; width: 25%; }",
+        
+        #/* PDF Signal Badges */
+        ".pdf-badge { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; }",
+        ".pdf-badge-high { background-color: #e6f4ea; color: #1e7e34; }",
+        ".pdf-badge-medium { background-color: #fff7e6; color: #a86b00; }",
+        ".pdf-badge-low { background-color: #fdecea; color: #b42318; }",
+        ".pdf-badge-neutral { background-color: #f3f4f6; color: #6b7280; }",
 
         #/* Section Banner (Unified Top 5 + Watchlist) */
         ".section-banner { padding: 28px 20px; margin: 50px 0 30px 0; text-align: center; border-radius: 6px; }",
@@ -2056,7 +2083,7 @@ def run():
             html_lines.append("<tr>")
 
             for value in signals.values():
-                html_lines.append(f"<td>{signal_badge(value)}</td>")
+                html_lines.append(f"<td>{format_pdf_badge(value)}</td>")
 
             html_lines.append("</tr>")
             html_lines.append("</table>")
@@ -2192,7 +2219,7 @@ def run():
             html_lines.append("<tr>")
 
             for value in signals.values():
-                html_lines.append(f"<td>{signal_badge(value)}</td>")
+                html_lines.append(f"<td>{format_pdf_badge(value)}</td>")
 
             html_lines.append("</tr>")
             html_lines.append("</table>")
@@ -2226,7 +2253,7 @@ def run():
                 angle_text = "—"
 
             html_lines.append(
-                "<p><strong>Angle Variations:</strong> "
+                "<p><strong>Niche Angles:</strong> "
                 f"{html.escape(angle_text)}</p>"
             )
 

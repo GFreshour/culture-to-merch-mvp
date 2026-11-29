@@ -279,7 +279,7 @@ def generate_tier1_email(date_str, trends, max_trends=1, watchlist=None, watchli
         cta_lines.append(f"+ {remaining_trends} additional fully-enriched trends")
     if watchlist_count > 0:
         cta_lines.append(f"+ {watchlist_count}-item watchlist of emerging signals")
-    cta_lines.append("+ Buyer psychology and niche variations for every trend")
+    cta_lines.append("+ Buyer psychology and niche variations for every Top 5 trend")
     cta_lines.append("+ The full daily PDF playbook")
     cta_html = "<br>\n    ".join(cta_lines)
 
@@ -311,7 +311,7 @@ def generate_tier1_email(date_str, trends, max_trends=1, watchlist=None, watchli
 
     html_parts.append("""
     <p>☕ Until next time,<br>
-    <strong>Daily Merch Scout</strong></p>
+    <strong>Merch Scout</strong></p>
     """)
 
     return "\n".join(html_parts)
@@ -540,7 +540,7 @@ def generate_tier2_email(
 
     <p style="margin-top:28px; font-style:italic; color:#555;">
     ☕ Until next time,<br>
-    <strong>Daily Merch Scout — Builder Edition</strong>
+    <strong>Merch Scout Builder</strong>
     </p>
 
     </body>
