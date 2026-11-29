@@ -540,9 +540,39 @@ FIELD INSTRUCTIONS
    - 3–7 words max.
    - Must work standalone on a shirt or mug.
    - Must NOT reproduce the original text.
-   - Must capture the CULTURAL MOMENT, not quote it.
-   - Prefer specificity over generality. If it reads like a
-     Hallmark card, reject and try again.
+   - Must NOT paraphrase the original event.
+
+   THE TRIBE TEST — run this before emitting a headline.
+   Ask: "Would a member of this specific tribe wear this to signal
+   to OTHER members of the same tribe that they belong?"
+   If the answer is "anyone could wear this" or "it sounds like a
+   motivational poster," REJECT and rewrite.
+
+   The headline must express an IDENTITY, not describe an EVENT.
+   - An EVENT headline describes what happened:
+     "We All Know the Grind", "Larry's Hat Auditions",
+     "Thanks for the Hot Takes, Uncle", "I Ruined Christmas"
+   - An IDENTITY headline states who the wearer is:
+     "I Lift So I Can Eat", "Hat Hair, Don't Care",
+     "I Teach, Therefore I Drink", "Plant Parent Era"
+
+   Extract the tribe from the event, then write from inside the tribe.
+   Examples of the transformation you must perform:
+   - Event: "U all know why" (gym meme) →
+     Bad: "We All Know the Grind" →
+     Good: "Rest Day? Never Met Her" or "I Lift So I Can Eat"
+   - Event: "Larry's Hat Auditions" (crochet pet) →
+     Bad: "Larry's Hat Auditions" →
+     Good: "Hat Hair, Don't Care" or "My Pet, My Project"
+   - Event: "I ruined Santa / Christmas for my 5th graders" (teachers) →
+     Bad: "I Ruined Christmas" →
+     Good: "I Teach, Therefore I Drink" or "Ms. Grinch Energy"
+   - Event: "Revived Thanksgiving Cactus!" (houseplants) →
+     Bad: "Revived Thanksgiving Cactus" →
+     Good: "Plant Parent Era" or "I Keep Things Alive"
+
+   If the headline reads like a Hallmark card, a motivational poster,
+   or a news headline, reject and try again.
 
 0b. **source_context**
    - ONE short sentence (max 15 words).
@@ -708,10 +738,22 @@ AVOID
 - Avoid generic Etsy-style empowerment slogans.
 - DO NOT write generic slogans like "Almost Had It!", "Missed Signals", 
   or "Groomed and Goofy." These are too broad and sound like generic ChatGPT output.
+- DO NOT write EVENT-PARAPHRASE headlines. These describe what happened
+  instead of stating who the wearer is. BANNED patterns:
+  "We All Know the Grind", "Larry's Hat Auditions", "Thanks for the
+  Hot Takes, Uncle", "I Ruined Christmas", "Anyone Calling Out Monday",
+  "Yes Another Thanksgiving Debacle", "Revived Thanksgiving Cactus",
+  "Birthday Gift From My Parents", "Some of My Houseplants".
+  Every one of these is a description of an event, not an identity.
+- DO NOT write motivational-poster English. BANNED words/phrases:
+  "the grind", "hustle", "rise and grind", "no days off", "embrace
+  the journey", "trust the process", "good vibes", "living my best life".
 - Instead, write INSIDE JOKES. For example, instead of "Groomed and Goofy", 
   write "Dog Hair is my Glitter" or "I Wanted a Cat, I Got a Landlord."
 - If the trend is about a specific event (e.g., "forgot his tongue"), extract 
   the *identity* behind it, not the literal event.
+- Every headline must pass THE TRIBE TEST (see field 0): a member of
+  the tribe would wear it to signal belonging to other members.
 
 Strong merch concepts are weird, culturally specific, emotionally sharp,
 identity-driven, ironic, hyper-niche, or socially recognizable.

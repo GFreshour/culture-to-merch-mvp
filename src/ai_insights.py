@@ -50,10 +50,13 @@ ideas faster, but they still bring the creativity.
   dive into the latest culture-based merch ideas? We've got gems like Larry's Hat Auditions..."
 
 2. OUTRO
-- 1 to 2 sentences
-- warm signoff
-- remind users creativity + execution matter
-- mention trademarks lightly
+- 2 sentences exactly.
+- Sentence 1: warm signoff reminding the reader that creativity and
+  execution are what bring these ideas to life.
+- Sentence 2: a light, helpful reminder to check trademarks before
+  launching a design. Phrase it as a friendly tip, not legal advice.
+  Example: "And a quick trademark check before you launch is always
+  worth the two minutes."
 - no selling
 - no mention of paid tier
 
