@@ -5,36 +5,48 @@
 import os
 import re
 import time
+import datetime
 from typing import List, Dict, Any
 from apify_client import ApifyClient
 
-#SUBREDDITS = [
-#    "funny",
-#    "memes",
-#    "showerthoughts",
-#    "wholesomememes",
-#    "AskReddit",
-#    "facepalm",
-#    "NotTheOnion",
-#    "antiwork",
-#    "gaming",
-#    "parenting"
-#]
-
-SUBREDDITS = [
-    "antiwork",        # Corporate burnout, office humor
-    "nursing",         # Healthcare workers (highly identity-driven)
-    "teachers",        # Education humor, school life
-    "houseplants",     # Plant parents
-    #"boardgames",      # D&D, tabletop nerds
-    "crochet",         # Crafters, yarn, cozy hobbies
-    "TrueCrime",       # True crime junkies (massive POD niche)
-    "gymmemes",        # Fitness, gym bros
-    "woodworking"     # Makers, craftsmen
-    #"Overwatch"        # Gamers (or pick another specific game)
+# ---------------------------------------------------------
+# ROTATION CONFIGURATION
+# ---------------------------------------------------------
+# These 6 subs have proven they consistently survive the 
+# Gate 0 and Commercial filters over multiple days.
+ANCHOR_SUBS = [
+    "houseplants",
+    "crochet",
+    "nursing",
+    "teachers",
+    "woodworking",
+    "antiwork",
 ]
 
-POSTS_PER_SUBREDDIT = 8  # Keep Apify spend under the free-tier ceiling; top 8 "hot" posts per sub is plenty to gauge a tribe
+# We rotate 2 slots from this pool every day.
+ROTATING_POOL = [
+    "gymmemes",
+    "TrueCrime",
+    "boardgames",
+    "DnD",
+    "gardening",
+    "cats",
+    "parenting",
+    "CampingGear",
+]
+
+def get_todays_subreddits():
+    """
+    Returns a list of 8 subreddits: 6 anchors + 2 rotating.
+    The rotating slots change deterministically based on the day of the year.
+    """
+    day_of_year = datetime.date.today().toordinal()
+    idx1 = day_of_year % len(ROTATING_POOL)
+    idx2 = (day_of_year + 1) % len(ROTATING_POOL)
+    rotating_today = [ROTATING_POOL[idx1], ROTATING_POOL[idx2]]
+    return ANCHOR_SUBS + rotating_today
+
+POSTS_PER_SUBREDDIT = 8  # Keep Apify spend under the free-tier ceiling
 
 
 # -----------------------------------
@@ -56,7 +68,6 @@ def is_valid_trend(title: str) -> bool:
         return False
 
     context_phrases = [
-        #"this", "that", "these", "those",
         "today i", "yesterday i",
         "my boss", "my coworker",
         "look at", "watch this",
@@ -92,27 +103,32 @@ def is_valid_trend(title: str) -> bool:
 # -----------------------------------
 # MAIN SCRAPER FUNCTION
 # -----------------------------------
-def get_reddit_trends_apify() -> List[Dict[str, Any]]:
+def get_reddit_trends_apify() -> tuple[List[Dict[str, Any]], Dict[str, Any]]:
     # Uses your existing environment variable
     token = os.getenv("APIFY_TOKEN")
 
     if not token:
         print("⚠️ Missing APIFY_TOKEN environment variable")
-        return []
+        return [], {"empty_subs": [], "failed_subs": []}
 
     client = ApifyClient(token)
 
+    # Get today's dynamic list of 8 subreddits
+    todays_subs = get_todays_subreddits()
+
     print(
         f"🚀 Pulling Reddit trends via themineworks/reddit-scraper "
-        f"for {len(SUBREDDITS)} subreddits (one call each)..."
+        f"for {len(todays_subs)} subreddits (one call each)..."
     )
+    print(f"   Anchors: {ANCHOR_SUBS}")
+    print(f"   Rotating Today: {todays_subs[6:]}")
 
     trends = []
     failed_subs = []
     empty_subs = []
 
-    for idx, sub in enumerate(SUBREDDITS, 1):
-        print(f"   [{idx}/{len(SUBREDDITS)}] r/{sub} ...")
+    for idx, sub in enumerate(todays_subs, 1):
+        print(f"   [{idx}/{len(todays_subs)}] r/{sub} ...")
 
         sub_input = {
             "mode": "subreddit",
@@ -183,7 +199,7 @@ def get_reddit_trends_apify() -> List[Dict[str, Any]]:
 
         # Be polite between Apify calls — the actor rate-limits when hammered.
         # Skip the sleep after the last sub.
-        if idx < len(SUBREDDITS):
+        if idx < len(todays_subs):
             time.sleep(2)
 
     print(f"📊 Apify Reddit trends fetched: {len(trends)}")

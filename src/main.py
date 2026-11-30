@@ -573,6 +573,11 @@ FIELD INSTRUCTIONS
    - An IDENTITY headline states who the wearer is:
      "I Lift So I Can Eat", "Hat Hair, Don't Care",
      "I Teach, Therefore I Drink", "Plant Parent Era"
+   - If the source post is a "Gift" or "Show and Tell" post, do NOT write
+     a gift-shop headline (e.g., "Unwrapped", "Perfect Gift", "A Gift For Dad").
+     Write from the perspective of the PERSON WHO OWNS the item or the HOBBY.
+     Bad: "Desert Dad Gifts: Unwrapped"
+     Good: "Desert Dad Energy" or "Just Here For The Cacti"
 
    Extract the tribe from the event, then write from inside the tribe.
    Examples of the transformation you must perform:
