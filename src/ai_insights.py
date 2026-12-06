@@ -126,8 +126,10 @@ Tier 2 email should be:
 - Light emoji usage (max 1)
 - INTRO: EXACTLY one sentence, maximum 18 words. Do NOT name specific trends.
   Do NOT use hype phrases like "get ready", "dive in", "spark your imagination".
-- OUTRO: 1–2 sentences. Must include a light trademark reminder and a warm signoff.
+- Outro should include a reminder to check trademarks
+- Outro should include a light, subtle conclusion to the email
 - Do NOT mention Tier 3 or upsell
+- Do NOT invent a signoff like "The Team" or "- Gary". Just write the sentences. The email template handles the signoff.
 
 Return valid JSON only:
 {{
@@ -298,7 +300,7 @@ def generate_tier1_email(date_str, trends, max_trends=1, watchlist=None, watchli
     </p>
 
     <p style="margin:0; font-size:14px;">
-    Upgrade to <strong>Merch Scout Builder</strong> and skip the guesswork.
+    Upgrade to <strong>Merch Scout Builder</strong> to see the other {remaining_trends} trends and the full watchlist before everyone else.
     </p>
 
     </td>

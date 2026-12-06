@@ -601,21 +601,40 @@ FIELD INSTRUCTIONS
    - ONE short sentence (max 15 words).
    - Non-verbatim paraphrase of where this trend came from.
    - No quotes. No original title fragments.
-   - Example: "Inspired by a viral Reddit moment about morning routine chaos"
-   - Example: "Trending keyword on Pinterest around space-themed aesthetics"
+   - Be specific about the vibe of the conversation, not just the platform.
+   - Example: "Inspired by nurses venting about 12-hour shifts"
+   - Example: "From a crochet group showing off time-consuming projects"
 
 1. **core_insight**
-   - Explain why this trend resonates culturally.
-   - Identify the human/emotional connection driving interest.
+   - Explain the cultural tension or inside joke driving this trend.
+   - Do NOT use textbook marketing words like "resonates," "fosters community," or "bonding."
+   - Focus on the SPECIFIC real-world frustration, pride, or irony of this tribe. 
+   - Do NOT start the sentence with "The desire for," "The shared experience of," or "This reflects." Start directly with the subject.
+   - Example: "Crocheters are fiercely proud of the hours of invisible labor they put into a project, and they want credit for the grind without looking desperate for it."
 
 2. **buyer_psychology**
-   - Identify the emotional trigger for purchase.
+   - Why does this person buy THIS specific item? 
+   - Do NOT say "desire for belonging." Belonging is boring.
+   - Focus on signaling: "They want other members of the tribe to give them a knowing nod," or "They want to subtly complain about their job in a way that is funny instead of depressing."
+   - Do NOT start with "They want to..." every time. Vary the opening.
+   - 1 to 2 sentences, punchy.
 
 3. **target_audience**
-   - Be specific (age range, subculture, gifting buyer, etc.)
+   - Do NOT just say "Millennials aged 18-35." 
+   - Be hyper-specific about the *type* of person. 
+   - Include their mindset or lifestyle. 
+   - Example: "Gen Z plant parents who name their plants and post them on TikTok," or "Burnout millennials who work in tech and drink cold brew."
 
 4. **primary_product**
    - ONE product most likely to convert immediately.
+   - DO NOT default to "T-shirt" just because it's standard. Match the product to the environment of the trend.
+   - CRITICAL: You must ONLY recommend products that are standard, easily fulfillable Print-on-Demand (POD) blanks. These are flat surfaces that can be printed via DTG (Direct to Garment), sublimation, or UV printing.
+   - APPROVED POD PRODUCTS (Choose ONE from this list):
+     * Apparel: T-shirt, Sweatshirt, Hoodie, Tank Top, Long Sleeve, Baby Onesie
+     * Drinkware: Coffee Mug, Insulated Tumbler, Water Bottle
+     * Accessories: Canvas Tote Bag, Sticker, Magnet, Throw Pillow, Apron
+     * Stationery/Decor: Notebook, Poster, Canvas Print, Badge Reel
+   - DO NOT recommend 3D objects, custom-shaped items, engraved wood, ceramics, or anything that requires manufacturing from scratch.
 
 5. **secondary_products**
    - Up to 3 logical expansions.
@@ -656,7 +675,14 @@ FIELD INSTRUCTIONS
     - Low / Medium / High, with short commercial justification.
 
 11. **execution_priority**
-    - Test immediately, batch test, or monitor.
+    - ONE short sentence (max 10 words).
+    - Do NOT just say "Test immediately." That is assumed. Give a SPECIFIC tactic for this trend.
+    - What is the launch strategy? Is it a weekend flash sale? A TikTok trend-jack? A niche Facebook group drop? A gift-season push?
+    - Examples:
+      * "Launch a limited run this weekend to test TikTok virality."
+      * "Target Etsy search for 'nurse gifts' before Q4."
+      * "Drop into crochet Facebook groups with a pre-order."
+      * "Hold for a mid-week launch to catch the weekend buyers."
 
 ═══════════════════════════════════════════════════════════════════
 TREND SIGNALS — NUMERIC SCORING
