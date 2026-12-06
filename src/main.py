@@ -2024,6 +2024,16 @@ def run():
         "<div class='brand'>Merch Scout — Daily Trend Brief</div>",
         "<div class='subtitle'>Actionable merch opportunities filtered for commercial potential</div>",
         f"<div class='meta'>{today} • {len(top5)} top trends, {len(watchlist)} watchlist items</div>",
+        
+        # --- PAGE 1 FEEDBACK BANNER ---
+        "<div style='margin-top: 24px; padding: 16px; background-color: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px; font-family: Arial, sans-serif;'>",
+        "<p style='margin: 0 0 6px 0; font-size: 15px; color: #111827;'><strong>Was this drop useful?</strong></p>",
+        "<p style='margin: 0; font-size: 13px; color: #4b5563; line-height: 1.5;'>",
+        "Help us shape the next issue. <a href='https://tally.so/r/o9y2bV' style='color: #1e7e34; font-weight: bold; text-decoration: none;'>Leave a quick rating</a> or <a href='https://tally.so/r/o9y2bV' style='color: #1e7e34; font-weight: bold; text-decoration: none;'>suggest a tribe to scout next</a>.",
+        "</p>",
+        "</div>",
+        # -------------------------------
+        
         "</div>"
     ]
 
@@ -2294,6 +2304,20 @@ def run():
             html_lines.append("</div>")  # end trend
 
         html_lines.append("</div>")  # end watchlist group
+
+    # --------------------------
+    # PDF FOOTER / ATTRIBUTION
+    # --------------------------
+    html_lines.append("""
+    <div style="margin-top: 50px; padding-top: 20px; border-top: 1px solid #e5e5e5; text-align: center; font-family: Arial, sans-serif; font-size: 12px; color: #6b7280;">
+        <p style="margin-bottom: 8px;">
+            <strong>This issue was shaped by feedback from our Founding Scouts.</strong>
+        </p>
+        <p style="font-style: italic;">
+            Forward this to a POD friend who's tired of guessing.
+        </p>
+    </div>
+    """)
 
     # --------------------------
     # FINISH HTML
