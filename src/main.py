@@ -1545,6 +1545,29 @@ def run():
 
     print(f"❌ Removed by commercial score: {log['commercial_removed']}")
 
+    # Filter out any trend where ALL signals are "Low" so they don't clutter the Watchlist
+    filtered_trends = []
+    for t in trends:
+        signals = t.get("ai_enrichment", {}).get("trend_signals", {})
+        # Check if we have at least one signal that isn't "Low"
+        if not signals:
+            filtered_trends.append(t)
+            continue
+            
+        sig_values = [
+            str(signals.get("merch_potential", "")).lower(),
+            str(signals.get("memetic_variations", "")).lower(),
+            str(signals.get("cross_platform_spread", "")).lower()
+        ]
+        
+        # If at least one is medium/high, or they are numbers, keep it
+        if not all(v == "low" for v in sig_values if v):
+            filtered_trends.append(t)
+        else:
+            print(f"   🚫 Dropped all-low trend: '{t.get('title', '')[:50]}'")
+            
+    trends = filtered_trends
+
     # TEMP DIAGNOSTIC — remove after tracing funnel attrition
     print("── DIAGNOSTIC: after commercial filter ──")
     for t in trends:
@@ -1670,7 +1693,10 @@ def run():
             Handles numeric (0-100) and string (High/Medium/Low) formats.
             """
             if value is None or value == "":
-                return 0.0
+                # Defensive fallback: if the AI forgot to include a signal,
+                # give it a neutral 5.0 bonus instead of 0.0 so a JSON 
+                # hiccup doesn't tank an otherwise good trend.
+                return 5.0 * weight
             if isinstance(value, (int, float)):
                 return (float(value) / 100.0) * 15.0 * weight
             v = str(value).lower()
