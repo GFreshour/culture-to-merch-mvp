@@ -41,11 +41,11 @@ ideas faster, but they still bring the creativity.
 - EXACTLY one sentence. Maximum 15 words.
 - Do NOT name any specific trend, headline, or example from the list above.
 - Do NOT use hype phrases like "get ready", "dive in", "spark your imagination",
-  "creative minds", "creative legends", or "gems".
-- State plainly that today's brief has fresh culture-to-merch ideas and invite
-  the reader to scroll. That's it.
-- Good example: "A fresh batch of culture-to-merch ideas landed today — here's what stood out."
-- Good example: "Today's brief has one trend worth your attention, plus a few to watch."
+  "creative minds", "creative legends", "gems", "tickle your fancy", "fresh ideas",
+  "sprinkle", or "creative journey".
+- State plainly that today's brief has new trends and invite the reader to scroll.
+- Good example: "Here are today's strongest culture-to-merch plays."
+- Good example: "Today's scan is in. Here's what's trending in the tribes."
 - Bad example (too long, names trends, hypey): "Hey there, creative legends! 🎨 Ready to
   dive into the latest culture-based merch ideas? We've got gems like Larry's Hat Auditions..."
 
@@ -69,7 +69,7 @@ Style:
 Email should be:
 - Friendly, playful, slightly witty
 - Casual, human, not corporate
-- Light emoji usage (max 2)
+- Light emoji usage (max 1)
 
 Return valid JSON only:
 {{
@@ -125,7 +125,9 @@ Tier 2 email should be:
 - Casual, human, not corporate
 - Light emoji usage (max 1)
 - INTRO: EXACTLY one sentence, maximum 18 words. Do NOT name specific trends.
-  Do NOT use hype phrases like "get ready", "dive in", "spark your imagination".
+  Do NOT use hype phrases like "get ready", "dive in", "spark your imagination",
+  "tickle your fancy", "fresh ideas", "sprinkle", "creative journey",
+  "creative minds", "creative legends", or "gems".
 - Outro should include a reminder to check trademarks
 - Outro should include a light, subtle conclusion to the email
 - Do NOT mention Tier 3 or upsell
@@ -206,7 +208,7 @@ def generate_tier1_email(date_str, trends, max_trends=1, watchlist=None, watchli
 
     if total_raw_trends and total_trends_qualified:
         html_parts.append(f"""
-        <p><b>📊 Today’s scan:</b><br>
+        <p><b>Today’s scan:</b><br>
         {total_raw_trends} culture trends analyzed<br>
         {total_trends_qualified} trends qualified for merch potential</p>
         """)
@@ -233,26 +235,23 @@ def generate_tier1_email(date_str, trends, max_trends=1, watchlist=None, watchli
             <tr>
                 <td style="padding-top: 16px; font-family: Arial, sans-serif;">
                     <p style="margin: 0 0 10px 0; font-size: 19px; font-weight: bold; color: #111;">
-                        🔥 <strong>Trend #{i}</strong>
+                        <strong>Play #{i}</strong>
                     </p>
                     <p style="margin: 0 0 10px 0; font-size: 18px; font-weight: bold; color: #111;">
                         {html.escape(title)}
                     </p>
                     <p style="margin: 0 0 12px 0; font-size: 14px;">
-                        <strong>Why it works</strong><br>
+                        <strong>The Play:</strong> {html.escape(priority)}
+                    </p>
+                    <p style="margin: 0 0 12px 0; font-size: 14px;">
                         {html.escape(merch_angle)}
                     </p>
                     <p style="margin: 0 0 12px 0; font-size: 14px;">
-                        <strong>Quick design idea</strong><br>
-                        {html.escape(design)}
-                    </p>
-                    <p style="margin: 0 0 12px 0; font-size: 14px;">
-                        <strong>Priority</strong><br>
-                        {html.escape(priority)}
+                        <strong>Top Products:</strong> {", ".join(products[:2]) if products else "T-shirt, Mug"}
                     </p>
                     <p style="margin: 0; font-size: 14px;">
-                        <strong>Best merch fit</strong><br>
-                        {merch_html}
+                        <strong>Design Direction:</strong><br>
+                        {html.escape(design)}
                     </p>
                 </td>
             </tr>
@@ -292,7 +291,7 @@ def generate_tier1_email(date_str, trends, max_trends=1, watchlist=None, watchli
     <td style="padding:20px; font-family:Arial,sans-serif;">
 
     <p style="margin:0 0 10px 0; font-size:18px; font-weight:bold;">
-    👀 What Builder Members See Today
+    What Builder Members See Today
     </p>
 
     <p style="margin:0 0 10px 0; font-size:14px; line-height:1.5;">
@@ -346,7 +345,7 @@ def generate_tier2_email(
 
     <p>{intro}</p>
 
-    <p><b>📊 Today’s scan:</b><br>
+    <p><b>Today’s scan:</b><br>
     {total_raw} culture trends analyzed<br>
     {total_qualified} trends qualified for merch potential</p>
 
@@ -375,7 +374,7 @@ def generate_tier2_email(
         source_ctx = top.get("source_context", "")
 
         email_html += f"""
-        <h2 style="margin-bottom:8px;">🚀 Priority Launch Today</h2>
+        <h2 style="margin-bottom:8px;">Priority Launch Today</h2>
 
         <div style="border:1px solid #ddd; padding:18px; margin-bottom:28px; border-radius:8px;">
 
@@ -385,18 +384,16 @@ def generate_tier2_email(
         {html.escape(source_ctx)}
         </p>
 
-        <p><b>Risk Level:</b> {risk}</p>
-        
-        <b>Execution Priority:</b> {priority}</p>
+        <p><b>The Play:</b> {priority}</p>
+        <p><b>Risk:</b> {risk}</p>
 
-        <p><b>Why It Sells</b><br>{insight}</p>
+        <p style="margin-top:16px;">{insight}</p>
 
-        <p><b>Buyer Psychology</b><br>{buyer}</p>
+        <p>{buyer}</p>
 
-        <p><b>Best Products</b></p>
-        <ul>{product_html}</ul>
+        <p><b>Top Products:</b> {", ".join(products)}</p>
 
-        <p><b>Design Direction</b><br>{design}</p>
+        <p><b>Design Direction:</b><br>{design}</p>
         """
 
         if niche_variations:
@@ -425,7 +422,7 @@ def generate_tier2_email(
     # ==================================================
     if len(normalized_trends) > 1:
 
-        email_html += "<h2 style='margin-bottom:12px;'>🔥 Other Strong Opportunities</h2>"
+        email_html += "<h2 style='margin-bottom:12px;'>Other Strong Opportunities</h2>"
 
         for idx, trend in enumerate(normalized_trends[1:3], start=2):
 
@@ -443,16 +440,14 @@ def generate_tier2_email(
 
             <h3>{idx}. {title}</h3>
 
-            <p><b>Why It Sells</b><br>{insight}</p>
+            <p><b>The Play:</b> {priority}</p>
+            <p><b>Risk:</b> {risk}</p>
 
-            <p><b>Risk Level:</b> {risk}</p>
+            <p style="margin-top:14px;">{insight}</p>
 
-            <b>Execution Priority:</b> {priority}</p>
+            <p><b>Top Products:</b> {", ".join(products)}</p>
 
-            <p><b>Best Products</b></p>
-            <ul>{product_html}</ul>
-
-            <p><b>Design Direction</b><br>{design}</p>
+            <p><b>Design Direction:</b><br>{design}</p>
 
             </div>
             """
@@ -468,7 +463,7 @@ def generate_tier2_email(
 
         email_html += """
         <hr style="margin:28px 0;">
-        <h2>👀 Top Watch List Signals</h2>
+        <h2>Top Watch List Signals</h2>
         <ul style="padding-left:20px;">
         """
 
@@ -520,15 +515,15 @@ def generate_tier2_email(
     email_html += """
     <div style="background:#f8f8f8; border:1px solid #e5e5e5; padding:18px; margin:30px 0; border-radius:8px;">
 
-    <p style="margin-top:0;"><b>📎 Today’s Builder PDF Included</b></p>
+    <p style="margin-top:0;"><b>Today’s Builder PDF Included</b></p>
 
     <p style="margin-bottom:0;">
-    ✅ Top 5 expanded opportunities<br>
-    ✅ Buyer psychology insights<br>
-    ✅ Niche variations<br>
-    ✅ Product recommendations<br>
-    ✅ Design direction ideas<br>
-    ✅ Additional watch list signals
+    • Top 5 expanded opportunities<br>
+    • Buyer psychology insights<br>
+    • Niche variations<br>
+    • Product recommendations<br>
+    • Design direction ideas<br>
+    • Additional watch list signals
     </p>
 
     </div>

@@ -1545,29 +1545,6 @@ def run():
 
     print(f"❌ Removed by commercial score: {log['commercial_removed']}")
 
-    # Filter out any trend where ALL signals are "Low" so they don't clutter the Watchlist
-    filtered_trends = []
-    for t in trends:
-        signals = t.get("ai_enrichment", {}).get("trend_signals", {})
-        # Check if we have at least one signal that isn't "Low"
-        if not signals:
-            filtered_trends.append(t)
-            continue
-            
-        sig_values = [
-            str(signals.get("merch_potential", "")).lower(),
-            str(signals.get("memetic_variations", "")).lower(),
-            str(signals.get("cross_platform_spread", "")).lower()
-        ]
-        
-        # If at least one is medium/high, or they are numbers, keep it
-        if not all(v == "low" for v in sig_values if v):
-            filtered_trends.append(t)
-        else:
-            print(f"   🚫 Dropped all-low trend: '{t.get('title', '')[:50]}'")
-            
-    trends = filtered_trends
-
     # TEMP DIAGNOSTIC — remove after tracing funnel attrition
     print("── DIAGNOSTIC: after commercial filter ──")
     for t in trends:
@@ -1796,6 +1773,31 @@ def run():
     if not enriched_trends:
         print("⚠️ No enriched trends available.")
         return
+
+    # Drop any trend that scored Low on ALL key signals (numeric <= 30).
+    # Runs AFTER enrichment because trend_signals only exist by then.
+    filtered_enriched = []
+    for t in enriched_trends:
+        signals = t.get("ai_enrichment", {}).get("trend_signals", {}) or {}
+
+        def _is_low(val):
+            if val is None or val == "":
+                return None  # unknown
+            try:
+                return float(val) <= 30
+            except (TypeError, ValueError):
+                return str(val).lower() in ("low", "weak")
+
+        keys = ("merch_potential", "memetic_variations", "cross_platform_spread")
+        lows = [_is_low(signals.get(k)) for k in keys]
+
+        # Keep if any key is not Low, or if a key is missing/unknown
+        if all(v is True for v in lows if v is not None) and any(v is not None for v in lows):
+            print(f"   🚫 Dropped all-low trend: '{t.get('title', '')[:50]}'")
+        else:
+            filtered_enriched.append(t)
+
+    enriched_trends = filtered_enriched
 
     # ----------------------------
     # FINAL SORT AFTER ENRICHMENT
@@ -2116,7 +2118,7 @@ def run():
     if top5:
         html_lines.append("""
             <div class="section-banner top-section">
-                <div class="section-banner-title">Top 5 Strategic Execution</div>
+                <div class="section-banner-title">Top 5 Plays Today</div>
                 <div class="section-banner-subtitle">
                     Highest conviction. Deploy-ready merch opportunities.
                 </div>
