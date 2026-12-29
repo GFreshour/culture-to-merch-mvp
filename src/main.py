@@ -618,6 +618,10 @@ FIELD INSTRUCTIONS
    - Focus on signaling: "They want other members of the tribe to give them a knowing nod," or "They want to subtly complain about their job in a way that is funny instead of depressing."
    - Do NOT start with "They want to..." every time. Vary the opening.
    - 1 to 2 sentences, punchy.
+   - Do NOT name a specific garment or product (shirt, t-shirt, hoodie, mug, tote) in
+     buyer_psychology or core_insight. The product list is shown separately, and naming
+     the wrong one (e.g. "this shirt" when the pick is a mug) reads broken. Refer to
+     "this piece" / "wearing this" / "owning this" or nothing at all.
 
 3. **target_audience**
    - Do NOT just say "Millennials aged 18-35." 
@@ -1606,6 +1610,19 @@ def run():
         if not enrichment:
             print(f"⚠️ Skipping failed enrichment: {trend['title']}")
             print(f"   Reason: empty response or JSON parse error. (Check raw API logs)")
+            continue
+
+        # A trend with no trend_signals can't be ranked or displayed meaningfully.
+        # (Seen Dec 29: "Undertrained and Overworked" had TREND_SIGNALS: None,
+        # got a neutral sig bonus, scraped into Top 5, and rendered all-Low.)
+        # Missing/empty signals = no evidence → drop it here.
+        _sig = enrichment.get("trend_signals")
+        if not isinstance(_sig, dict) or not any(
+            _sig.get(k) not in (None, "") for k in (
+                "merch_potential", "memetic_variations", "cross_platform_spread"
+            )
+        ):
+            print(f"⚠️ Skipping enrichment with missing trend_signals: {trend['title']}")
             continue
 
         # For synthetic trends, override source_context with a fixed string.

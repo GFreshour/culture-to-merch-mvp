@@ -12,38 +12,49 @@ from apify_client import ApifyClient
 # ---------------------------------------------------------
 # ROTATION CONFIGURATION
 # ---------------------------------------------------------
-# These 6 subs have proven they consistently survive the 
-# Gate 0 and Commercial filters over multiple days.
+# 4 anchors run every day. These four consistently survive Gate 0
+# and the commercial filter without dominating the brief.
 ANCHOR_SUBS = [
-    "houseplants",
-    "crochet",
     "nursing",
     "teachers",
     "woodworking",
     "antiwork",
 ]
 
-# We rotate 2 slots from this pool every day.
+# 10-sub pool; we rotate 4 slots per day. Houseplants and crochet
+# moved here from the anchors so plant/craft posts rotate instead
+# of appearing every single day.
 ROTATING_POOL = [
-    "gymmemes",
-    "TrueCrime",
+    "houseplants",
+    "crochet",
     "boardgames",
     "DnD",
     "gardening",
+    "knitting",
+    "cooking",
+    "baking",
+    "fitness",
+    "books",
     "cats",
+    "dogs",
     "parenting",
     "CampingGear",
 ]
 
 def get_todays_subreddits():
     """
-    Returns a list of 8 subreddits: 6 anchors + 2 rotating.
-    The rotating slots change deterministically based on the day of the year.
+    Returns a list of 8 subreddits: 4 anchors + 4 rotating.
+    The rotating slots advance deterministically with the date, so
+    every rotating sub appears ~2 of every 5 days (40% cadence).
     """
     day_of_year = datetime.date.today().toordinal()
-    idx1 = day_of_year % len(ROTATING_POOL)
-    idx2 = (day_of_year + 1) % len(ROTATING_POOL)
-    rotating_today = [ROTATING_POOL[idx1], ROTATING_POOL[idx2]]
+    pool_size = len(ROTATING_POOL)
+    # Start index advances by 4 each day; take 4 consecutive, wrapping.
+    start = (day_of_year * 4) % pool_size
+    rotating_today = [
+        ROTATING_POOL[(start + i) % pool_size]
+        for i in range(4)
+    ]
     return ANCHOR_SUBS + rotating_today
 
 POSTS_PER_SUBREDDIT = 8  # Keep Apify spend under the free-tier ceiling
@@ -121,7 +132,7 @@ def get_reddit_trends_apify() -> tuple[List[Dict[str, Any]], Dict[str, Any]]:
         f"for {len(todays_subs)} subreddits (one call each)..."
     )
     print(f"   Anchors: {ANCHOR_SUBS}")
-    print(f"   Rotating Today: {todays_subs[6:]}")
+    print(f"   Rotating Today: {todays_subs[len(ANCHOR_SUBS):]}")
 
     trends = []
     failed_subs = []

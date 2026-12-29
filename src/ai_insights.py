@@ -218,7 +218,8 @@ def generate_tier1_email(date_str, trends, max_trends=1, watchlist=None, watchli
         title = trend.get("merch_headline", "Untitled trend")
         #slogan = trend.get("slogan", "—")
         merch_angle = trend.get("core_insight", "")
-        products = trend.get("secondary_products", [])
+        _primary = trend.get("primary_product", "")
+        products = ([_primary] if _primary else []) + list(trend.get("secondary_products", []))
         design = trend.get("design_direction","No designs found")
         priority = trend.get("execution_priority","")
 
@@ -241,10 +242,10 @@ def generate_tier1_email(date_str, trends, max_trends=1, watchlist=None, watchli
                         {html.escape(title)}
                     </p>
                     <p style="margin: 0 0 12px 0; font-size: 14px;">
-                        <strong>The Play:</strong> {html.escape(priority)}
+                        {html.escape(merch_angle)}
                     </p>
                     <p style="margin: 0 0 12px 0; font-size: 14px;">
-                        {html.escape(merch_angle)}
+                        <strong>The Play:</strong> {html.escape(priority)}
                     </p>
                     <p style="margin: 0 0 12px 0; font-size: 14px;">
                         <strong>Top Products:</strong> {", ".join(products[:2]) if products else "T-shirt, Mug"}
@@ -365,7 +366,9 @@ def generate_tier2_email(
         design = top.get("design_direction", "")
         risk = top.get("risk_level", "")
         priority = top.get("execution_priority", "")
-        products = top.get("secondary_products", [])[:4]
+        _primary = top.get("primary_product", "")
+        products = ([_primary] if _primary else []) + list(top.get("secondary_products", []))
+        products = products[:4]
 
         niche_variations = top.get("niche_variations", [])
 
@@ -384,12 +387,12 @@ def generate_tier2_email(
         {html.escape(source_ctx)}
         </p>
 
+        <p style="margin-top:16px;">{insight}</p>
+
         <p><b>The Play:</b> {priority}</p>
         <p><b>Risk:</b> {risk}</p>
 
-        <p style="margin-top:16px;">{insight}</p>
-
-        <p>{buyer}</p>
+        <p style="margin-top:16px;">{buyer}</p>
 
         <p><b>Top Products:</b> {", ".join(products)}</p>
 
@@ -431,7 +434,9 @@ def generate_tier2_email(
             design = trend.get("design_direction", "")
             risk = trend.get("risk_level", "")
             priority = trend.get("execution_priority", "")
-            products = trend.get("secondary_products", [])[:3]
+            _primary = trend.get("primary_product", "")
+            products = ([_primary] if _primary else []) + list(trend.get("secondary_products", []))
+            products = products[:3]
 
             product_html = "".join([f"<li>{p}</li>" for p in products])
 
@@ -440,10 +445,10 @@ def generate_tier2_email(
 
             <h3>{idx}. {title}</h3>
 
+            <p style="margin-top:14px;">{insight}</p>
+
             <p><b>The Play:</b> {priority}</p>
             <p><b>Risk:</b> {risk}</p>
-
-            <p style="margin-top:14px;">{insight}</p>
 
             <p><b>Top Products:</b> {", ".join(products)}</p>
 
