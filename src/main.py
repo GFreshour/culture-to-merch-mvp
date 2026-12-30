@@ -610,6 +610,12 @@ FIELD INSTRUCTIONS
    - Do NOT use textbook marketing words like "resonates," "fosters community," or "bonding."
    - Focus on the SPECIFIC real-world frustration, pride, or irony of this tribe. 
    - Do NOT start the sentence with "The desire for," "The shared experience of," or "This reflects." Start directly with the subject.
+   - STAY ON TRIBE. The tribe must come from the source post itself. Do NOT
+     invent a related fandom, sport, animal, or hobby that the source does not
+     mention. If the source is about tabletop games, do NOT introduce baseball.
+     If the source is about a dog crochet project, do NOT introduce cats.
+     If the source is about woodworking, do NOT invent penguins. Use only the
+     tribe actually present in the signal.
    - Example: "Crocheters are fiercely proud of the hours of invisible labor they put into a project, and they want credit for the grind without looking desperate for it."
 
 2. **buyer_psychology**
@@ -671,6 +677,10 @@ FIELD INSTRUCTIONS
    - Each must include niche_name, subtext, design_notes,
      color_palette, target_buyer.
    - Avoid generic alternates; each must feel Etsy-ready.
+   - All 3 variations must stay inside the SAME tribe as the main trend.
+     They segment that tribe (e.g. for a dog-crochet trend: doodle owners,
+     senior dogs, puppy parents), they do not switch to a different animal
+     or hobby. A "cat" variation on a "dog" trend is a rejection.
 
 9. **differentiation_strategy**
    - How this version avoids copycats.
@@ -1036,7 +1046,68 @@ def send_tier2_email(to_email=None, date_str=None, email_body=None, pdf_path=Non
         sender_name="Merch Scout Builder"
     )
 
+def _render_subreddit_section(log):
+    """
+    Builds the 'Subreddits Today' HTML section: anchors, rotating, and a
+    per-sub row of fetched → gate0 → qualified → final (Top 5 / Watchlist).
+    """
+    anchors = log.get("anchors") or []
+    rotating = log.get("rotating_today") or []
+
+    fetched = log.get("by_sub_fetched") or {}
+    gate0 = log.get("by_sub_gate0") or {}
+    qualified = log.get("by_sub_qualified") or {}
+    top5 = log.get("by_sub_top5") or {}
+    watch = log.get("by_sub_watchlist") or {}
+
+    # Every sub that was fetched should appear, in anchors-then-rotating order.
+    ordered = list(anchors) + list(rotating)
+    # Safety: include any sub in the tallies that wasn't in the anchor/rotating
+    # lists (e.g. RSS fallback, or a sub that errored before the list was captured).
+    for sub in (fetched.keys() | gate0.keys() | qualified.keys()):
+        if sub not in ordered:
+            ordered.append(sub)
+
+    rows = []
+    for sub in ordered:
+        key = sub.lower()
+        f = fetched.get(key, 0)
+        g = gate0.get(key, 0)
+        q = qualified.get(key, 0)
+        t5 = top5.get(key, 0)
+        w = watch.get(key, 0)
+        final = t5 + w
+
+        tag = ""
+        if sub in anchors:
+            tag = " (anchor)"
+        elif sub in rotating:
+            tag = " (rotating)"
+
+        rows.append(
+            f"<li><b>r/{sub}</b>{tag} — {f} fetched → {g} gate0 → "
+            f"{q} qualified → {final} in email "
+            f"({t5} Top 5, {w} Watchlist)</li>"
+        )
+
+    if not rows:
+        return "<h3>Subreddits Today</h3><p>— no subreddit data captured —</p>"
+
+    html_out = [
+        "<h3>Subreddits Today</h3>",
+        f"<p><b>Anchors ({len(anchors)}):</b> "
+        f"{', '.join(anchors) if anchors else 'none'}</p>",
+        f"<p><b>Rotating ({len(rotating)}):</b> "
+        f"{', '.join(rotating) if rotating else 'none'}</p>",
+        "<ul>",
+        *rows,
+        "</ul>",
+    ]
+    return "\n".join(html_out)
+
+
 def build_log_email(log, runtime):
+    subreddit_section = _render_subreddit_section(log)
     return f"""
     <h2>📊 Merch Scout Pipeline Health</h2>
 
@@ -1083,6 +1154,8 @@ def build_log_email(log, runtime):
         <li>Final Top 5: {log.get('final_top5')}</li>
         <li>Final Watchlist: {log.get('final_watchlist')}</li>
     </ul>
+
+    {subreddit_section}
 
     <h3>AI Expansion</h3>
     <ul>
@@ -1140,6 +1213,15 @@ def run():
         "final_top5": 0,
         "final_watchlist": 0,
 
+        # ---------- PER-SUBREDDIT BREAKDOWN ----------
+        "anchors": [],
+        "rotating_today": [],
+        "by_sub_fetched": {},
+        "by_sub_gate0": {},
+        "by_sub_qualified": {},
+        "by_sub_top5": {},
+        "by_sub_watchlist": {},
+
         # ---------- AI ----------
         "ai_triggered": False,
         "after_ai": 0
@@ -1158,6 +1240,15 @@ def run():
         log["apify_empty_subs"] = apify_health.get("empty_subs", [])
         log["apify_failed_subs"] = apify_health.get("failed_subs", [])
         print(f"📊 Apify returned: {len(raw_reddit_trends)}")
+
+        # Capture today's anchor / rotating split for the run summary.
+        try:
+            from trends_reddit_apify import ANCHOR_SUBS, get_todays_subreddits
+            todays_subs = get_todays_subreddits()
+            log["anchors"] = list(ANCHOR_SUBS)
+            log["rotating_today"] = [s for s in todays_subs if s not in ANCHOR_SUBS]
+        except Exception as _e:
+            print(f"⚠️ Could not capture subreddit rotation for log: {_e}")
     except Exception as e:
         print(f"⚠️ Apify failed completely: {e}")
         log["apify_failed"] = True
@@ -1291,6 +1382,13 @@ def run():
 
     num_raw_trends = len(all_raw_trends)  # count of all trends for email
 
+    # Per-sub tallies for the run summary
+    from collections import Counter as _PerSub
+    log["by_sub_fetched"] = dict(_PerSub(
+        (t.get("subreddit") or "?").lower() for t in all_raw_trends
+        if t.get("source") == "reddit"
+    ))
+
     # ----------------------------
     # Tier 0 — Productability Gate
     # ----------------------------
@@ -1317,7 +1415,9 @@ def run():
     _gate0_by_sub = _Counter(
         (t.get("subreddit") or "?").lower() for t in gate_passed_trends
     )
+    
     print(f"   [gate0-by-sub] {dict(_gate0_by_sub)}")
+    log["by_sub_gate0"] = dict(_gate0_by_sub)
 
     log["gate0_removed"] = (
         log["after_history"] - len(gate_passed_trends)
@@ -1559,7 +1659,9 @@ def run():
     _comm_by_sub = _Counter(
         (t.get("subreddit") or "?").lower() for t in trends
     )
+    
     print(f"   [comm-by-sub] {dict(_comm_by_sub)}")
+    log["by_sub_qualified"] = dict(_comm_by_sub)
 
     if not trends:
         print("⚠️ No strong trends found after sniff filtering.")
@@ -1937,6 +2039,13 @@ def run():
     
     log["final_top5"] = len(top5)
     log["final_watchlist"] = len(watchlist)
+
+    log["by_sub_top5"] = dict(_PerSub(
+        (t.get("subreddit") or "?").lower() for t in top5
+    ))
+    log["by_sub_watchlist"] = dict(_PerSub(
+        (t.get("subreddit") or "?").lower() for t in watchlist
+    ))
     
     # ----------------
     # Prepare output

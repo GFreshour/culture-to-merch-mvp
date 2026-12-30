@@ -127,7 +127,8 @@ Tier 2 email should be:
 - INTRO: EXACTLY one sentence, maximum 18 words. Do NOT name specific trends.
   Do NOT use hype phrases like "get ready", "dive in", "spark your imagination",
   "tickle your fancy", "fresh ideas", "sprinkle", "creative journey",
-  "creative minds", "creative legends", or "gems".
+  "creative minds", "creative legends", "gems", "unlocking", "just got a
+  whole lot easier", "just got easier", or "unlock".
 - Outro should include a reminder to check trademarks
 - Outro should include a light, subtle conclusion to the email
 - Do NOT mention Tier 3 or upsell

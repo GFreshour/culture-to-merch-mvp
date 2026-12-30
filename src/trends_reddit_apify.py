@@ -25,27 +25,29 @@ ANCHOR_SUBS = [
 # moved here from the anchors so plant/craft posts rotate instead
 # of appearing every single day.
 ROTATING_POOL = [
-    "houseplants",
-    "crochet",
-    "boardgames",
-    "DnD",
-    "gardening",
-    "knitting",
-    "cooking",
-    "baking",
-    "fitness",
-    "books",
-    "cats",
-    "dogs",
-    "parenting",
-    "CampingGear",
+    "houseplants",   # slot 0
+    "crochet",       # slot 1
+    "boardgames",    # slot 2
+    "DnD",           # slot 3
+    "gardening",     # slot 4
+    "whiskey",       # slot 5  <- drink #1
+    "knitting",      # slot 6
+    "cooking",       # slot 7
+    "baking",        # slot 8
+    "fitness",       # slot 9
+    "books",         # slot 10
+    "beer",          # slot 11 <- drink #2 (5 slots / ~5 days away from whiskey)
+    "cats",          # slot 12
+    "dogs",          # slot 13
+    "parenting",     # slot 14
+    "CampingGear",   # slot 15
 ]
 
 def get_todays_subreddits():
     """
     Returns a list of 8 subreddits: 4 anchors + 4 rotating.
     The rotating slots advance deterministically with the date, so
-    every rotating sub appears ~2 of every 5 days (40% cadence).
+    every rotating sub appears once every 4 days (25% cadence).
     """
     day_of_year = datetime.date.today().toordinal()
     pool_size = len(ROTATING_POOL)
