@@ -522,7 +522,6 @@ Return STRICT JSON ONLY with this schema:
   "target_audience": "",
   "primary_product": "",
   "secondary_products": [],
-  "avoid_products": [],
   "design_direction": "",
   "niche_variations": [
     {{
@@ -594,8 +593,39 @@ FIELD INSTRUCTIONS
      Bad: "Revived Thanksgiving Cactus" →
      Good: "Plant Parent Era" or "I Keep Things Alive"
 
-   If the headline reads like a Hallmark card, a motivational poster,
+      If the headline reads like a Hallmark card, a motivational poster,
    or a news headline, reject and try again.
+
+   THE SPECIFICITY TEST — run this too.
+   A good headline references something SO SPECIFIC that only a real
+   member of the tribe would get it. It should NOT be a pun or a
+   generic phrase with the tribe's word swapped in.
+
+   BAD (pun, generic, could apply to any similar tribe):
+     "Nurse Life: Powered By Caffeine"
+     "Knit Happens, Just Breathe"
+     "Season of Green Thumbs"
+     "Plant Parent Era"
+     "I Teach, Therefore I Drink"
+
+   GOOD (specific observation or insider phrase):
+     "Cheers to the Affordable Pour"
+     "Stagg for $79.99"
+     "I'm Not Buying More Seeds, I Swear"
+     "My Swatch Gauge Is Lying To Me"
+     "POV: You Found It At Goodwill"
+
+   The bad examples share one flaw: they're the FIRST pun that comes
+   to mind for the tribe, and 200 Etsy shops have already made them.
+   The good examples read like something a real member would say.
+
+   If the headline is a "X Happens" pun, a "[Profession] Life:" prefix,
+   a "Powered By [Thing]" formula, or a "[Season] of [Noun]" shape,
+   REJECT and try again.
+
+   Do NOT settle for a pun. A specific observation beats a clever pun
+   every time. If you can't find a specific observation in the source,
+   write a headline that names the exact frustration/ritual, not a pun.
 
 0b. **source_context**
    - ONE short sentence (max 15 words).
@@ -637,7 +667,23 @@ FIELD INSTRUCTIONS
 
 4. **primary_product**
    - ONE product most likely to convert immediately.
-   - DO NOT default to "T-shirt" just because it's standard. Match the product to the environment of the trend.
+   - DO NOT default to "T-shirt" or "Hoodie" or "Sweatshirt" just because they're
+     standard. Match the product to the RITUAL of the tribe.
+   - THE RITUAL TEST: ask "what does this tribe actually HOLD, WEAR, or USE when
+     they do this thing?" Then pick that product.
+     * Nurses on shift hold a coffee mug (not a hoodie — they wear scrubs).
+       -> Coffee Mug beats Hoodie every time.
+     * Whiskey drinkers pour into a tumbler or rocks glass. -> Insulated Tumbler.
+     * Meal preppers use an apron or containers. -> Apron beats Canvas Tote Bag.
+     * Knitters have a project bag. -> Canvas Tote Bag is fine HERE (it's a
+       project bag, a real knitting prop), but not on a meal-prep trend.
+     * Gardeners wear an apron or carry a tote for tools. -> Apron or Tote.
+     * Gamers play with a controller and drink from a mug. -> Mug or Tumbler.
+     * Teachers carry a tote and drink a mug. -> Tote or Mug.
+     * Gym-goers wear a tank top and carry a bottle. -> Tank Top or Water Bottle.
+   - If the natural product is a garment, pick the garment they actually WEAR
+     in the ritual. If the natural product is a prop (mug, tumbler, tote, apron),
+     pick the prop — props beat garments for tribal identity products.
    - CRITICAL: You must ONLY recommend products that are standard, easily fulfillable Print-on-Demand (POD) blanks. These are flat surfaces that can be printed via DTG (Direct to Garment), sublimation, or UV printing.
    - APPROVED POD PRODUCTS (Choose ONE from this list):
      * Apparel: T-shirt, Sweatshirt, Hoodie, Tank Top, Long Sleeve, Baby Onesie
@@ -648,9 +694,6 @@ FIELD INSTRUCTIONS
 
 5. **secondary_products**
    - Up to 3 logical expansions.
-
-6. **avoid_products**
-   - Products that would flop or feel forced.
 
 7. **design_direction**
    - ONE sentence, max 30 words. This must be actionable by a designer
@@ -2293,7 +2336,6 @@ def run():
             audience = t.get("target_audience", "")
             primary_product = t.get("primary_product", "")
             secondary = ", ".join(t.get("secondary_products", []))
-            avoid = ", ".join(t.get("avoid_products", []))
             design = t.get("design_direction", "")
             niches = t.get("niche_variations", [])
             diff = t.get("differentiation_strategy", "")
@@ -2345,9 +2387,6 @@ def run():
 
                 "<div class='section'><h3>Secondary Product Expansion</h3></div>",
                 f"<p>{html.escape(secondary or '—')}</p>",
-
-                "<div class='section'><h3>Avoid These Products</h3></div>",
-                f"<p>{html.escape(avoid or '—')}</p>",
 
                 "<div class='section'><h3>Design Direction</h3></div>",
                 f"<p>{html.escape(design or '—')}</p>",
